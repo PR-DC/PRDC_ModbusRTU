@@ -1,17 +1,17 @@
-#include <PRDC_ModbusRTU.h>
+#include <PRDC_ModbusRTUCodec.h>
 #include <cassert>
 #include <iostream>
 #include <vector>
 
 using Frame = std::vector<uint8_t>;
 Frame frame(Frame bytes) {
-  uint16_t checksum = PRDC_ModbusRTU<>::crc(bytes.data(), bytes.size());
+  uint16_t checksum = PRDC_ModbusRTUCodec<>::crc(bytes.data(), bytes.size());
   bytes.push_back(checksum & 0xff);
   bytes.push_back(checksum >> 8);
   return bytes;
 }
 template <uint16_t N>
-bool receive(PRDC_ModbusRTU<N>& codec, const Frame& bytes) {
+bool receive(PRDC_ModbusRTUCodec<N>& codec, const Frame& bytes) {
   bool complete = false;
   for (auto byte : bytes) complete = codec.feed(byte) || complete;
   return complete;
@@ -19,7 +19,7 @@ bool receive(PRDC_ModbusRTU<N>& codec, const Frame& bytes) {
 
 int main() {
   uint8_t request[8];
-  PRDC_ModbusRTU<> codec;
+  PRDC_ModbusRTUCodec<> codec;
   assert(!codec.feed(1)); // No response expected until a request is encoded.
   assert(codec.encode(request, 1, 3, 0, 2) == 8);
   assert(Frame(request, request + 8) == Frame({1,3,0,0,0,2,0xc4,0x0b}));
@@ -60,7 +60,7 @@ int main() {
   codec.encode(request, 1, 3, 0, 2);
   assert(receive(codec, ready));
 
-  PRDC_ModbusRTU<1> single;
+  PRDC_ModbusRTUCodec<1> single;
   assert(single.encode(request, 1, 6, 0x1234, 0xabcd) == 8);
   assert(!receive(single, frame({1,6,0x12,0x35,0xab,0xcd})));
   assert(!receive(single, frame({1,6,0x12,0x34,0xab,0xce})));
@@ -70,7 +70,7 @@ int main() {
   assert(receive(single, frame({1,0x86,3})) && single.exceptionCode == 3);
 
   // Maximum legal read: 125 registers / 255-byte RTU response.
-  PRDC_ModbusRTU<125> full;
+  PRDC_ModbusRTUCodec<125> full;
   assert(full.encode(request, 247, 3, 65411, 125) == 8);
   Frame maximum = {247,3,250};
   for (uint16_t i=0; i<125; ++i) {

@@ -1,0 +1,16 @@
+--------------------
+PRDC_ModbusRTU
+Modbus RTU Protocol implemented in Arduino library
+--------------------
+
+Release 1.0.0, 12.11.2026.
+
+- Initial release
+- Stream interface matching PRDC_FreePort: attach, sendData, readData,
+  availableData, flushInput and hasData
+- Read holding registers (03) and write single register (06)
+- CRC-16 validation, matched write echoes and protocol exception reporting
+- Configurable receive capacity with a portable C++11 codec
+- Arduino RS485 example and native codec/Stream regression tests
+
+--------------------

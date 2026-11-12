@@ -11,3 +11,8 @@ $binary=Join-Path $env:TEMP 'prdc-modbus-rtu-test.exe'
 if ($LASTEXITCODE -ne 0) { throw 'Modbus RTU test build failed' }
 & $binary
 if ($LASTEXITCODE -ne 0) { throw 'Modbus RTU tests failed' }
+$streamBinary=Join-Path $env:TEMP 'prdc-modbus-rtu-stream-test.exe'
+& $compilerCommand.Source -std=c++11 -Wall -Wextra -Werror "-I$PSScriptRoot/stubs" "-I$PSScriptRoot/../src" "$PSScriptRoot/stream_test.cpp" "$PSScriptRoot/../src/PRDC_ModbusRTU.cpp" -o $streamBinary
+if ($LASTEXITCODE -ne 0) { throw 'Modbus RTU Stream test build failed' }
+& $streamBinary
+if ($LASTEXITCODE -ne 0) { throw 'Modbus RTU Stream tests failed' }

@@ -1,0 +1,37 @@
+#######################################
+# Syntax Coloring Map
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+PRDC_ModbusRTU	KEYWORD1	PRDC_ModbusRTU
+PRDC_ModbusRTUCodec	KEYWORD1	PRDC_ModbusRTUCodec
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+attach	KEYWORD2
+readData	KEYWORD2
+sendData	KEYWORD2
+availableData	KEYWORD2
+flushInput	KEYWORD2
+resetFrame	KEYWORD2
+hasData	KEYWORD2
+isException	KEYWORD2
+exceptionCode	KEYWORD2
+registerCount	KEYWORD2
+registerValue	KEYWORD2
+validFrames	KEYWORD2
+invalidFrames	KEYWORD2
+unrelatedBytes	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+
+ModbusRTU_MAX_REGISTERS	LITERAL1
+PRDC_ModbusRTU_READ_HOLDING_REGISTERS	LITERAL1
+PRDC_ModbusRTU_WRITE_SINGLE_REGISTER	LITERAL1
